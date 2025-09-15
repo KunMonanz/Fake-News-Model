@@ -5,7 +5,6 @@ import pandas as pd
 
 app = Flask(__name__)
 
-# Load the trained pipeline
 with open("Backend/model/log_reg_pipeline.pkl", "rb") as f:
     model = pickle.load(f)
 
@@ -17,8 +16,8 @@ def predict():
 
     input_df = pd.DataFrame([data])
     prediction = model.predict(input_df)[0]
-    confidence = model.predict_proba(input_df)[0][1]  # probability of class 1
-
+    confidence = model.predict_proba(input_df)[0][1] 
+    
     threshold = 0.6
     if confidence >= threshold:
         label = "Real News"
